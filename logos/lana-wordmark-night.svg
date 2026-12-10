@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="114 284 182 70" width="364" height="140" role="img" aria-label="Lana">
+<title>Lana</title>
+<defs>
+<filter id="crayon" filterUnits="userSpaceOnUse" x="100" y="270" width="210" height="100">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="wob"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="wob" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="disp"></feDisplacementMap>
+</filter>
+</defs>
+<g filter="url(#crayon)" stroke-linecap="round" stroke-linejoin="round"><path d="M126 298 C127 312 129 326 129 341 C138 340 148 341 157 337 M166 342 C171 327 176 312 182 297 C187 311 193 326 199 341 M172 325 C179 324 186 326 193 324 M211 343 C211 328 210 313 212 299 C220 313 229 326 238 340 C238 326 239 311 237 296 M251 343 C256 327 261 311 266 294 C271 310 277 326 283 343 M257 327 C264 325 271 327 278 325" fill="none" stroke="#9DB0FF" stroke-width="6"></path></g>
+</svg>

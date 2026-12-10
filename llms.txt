@@ -1,0 +1,9 @@
+# Lana
+
+> Lana is a total, bounded-resource language that is safe by design. Status: alpha. No compiler exists yet.
+
+A Lana program always terminates, never stops on an error, and runs in an amount of memory known at compile time. It is not a general-purpose language: it is meant for the logical core of a program (rules, a state machine, a protocol, a validation), which a host program calls.
+
+## Specification
+
+- [Lana Language Specification](https://lanalang.org/spec.md): the whole language as designed on 10 December 2026, in plain Markdown. Nothing in it is stable yet.

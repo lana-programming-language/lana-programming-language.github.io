@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lana programming language</title>
+<meta name="description" content="Lana is a total, bounded-resource language that is safe by design. Status: alpha. No compiler exists yet.">
+<link rel="canonical" href="https://lanalang.org/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="logos/lana-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lana programming language">
+<meta property="og:description" content="Lana is a total, bounded-resource language that is safe by design. Status: alpha. No compiler exists yet.">
+<meta property="og:url" content="https://lanalang.org/">
+<meta property="og:image" content="https://lanalang.org/lana-social-1200x630.png">
+<meta property="og:image:alt" content="Lana">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="spec.md" title="Lana Language Specification">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+/* VOICE: quiet, exact and plain, like the language; status first, no superlative.
+   IDEA: a sheet of paper with one child's drawing on it, and code the compiler has read.
+   PICTURE: the crayon drawing of the ghost, its thread and its spool (lana-logo.svg).
+   COLOUR and TYPE: tokens.css and components/bundle.css of the Lana identity; Atkinson Hyperlegible Next and Mono.
+   LAYOUT: one column of 960px; drawing beside the title on wide screens, stacked below 960px.
+   MARKUP: no div and no span; every element says what it holds. */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 88px; }
+body { overflow-x: clip; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 var(--space-5); }
+#theme { margin-left: auto; }
+p, li { max-width: 68ch; }
+h1, h2 { color: var(--ink); text-wrap: balance; }
+h2 { margin: var(--space-7) 0 var(--space-3); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 600px) { html { scroll-padding-top: 132px; } .wrap { padding: 0 var(--space-4); } .lana-header__nav { order: 3; flex-basis: 100%; } }
+</style>
+<script>
+if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'night');
+</script>
+</head>
+<body class="lana-page">
+
+<header class="lana-header">
+<a class="lana-header__brand" href="#top" aria-label="Lana, home"><img src="logos/lana-favicon.svg" width="32" height="32" alt=""><img class="lana-only-paper" src="logos/lana-wordmark.svg" width="73" height="28" alt=""><img class="lana-only-night" src="logos/lana-wordmark-night.svg" width="73" height="28" alt=""></a>
+<nav class="lana-header__nav" aria-label="Main"><a href="#guarantees">Guarantees</a><a href="#limits">Limits</a><a href="spec.md">Specification</a></nav>
+<button class="lana-btn lana-btn--secondary lana-btn--small" type="button" id="theme" hidden>Night</button>
+</header>
+
+<main id="top">
+<style>
+.hero { display: grid; gap: var(--space-5) var(--space-7); padding-top: var(--space-7); }
+.hero picture { justify-self: center; }
+.hero h1 { margin: 0 0 var(--space-4); }
+.hero hgroup p { margin: 0; max-width: 30em; }
+.hero .lana-note { max-width: 34em; }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: auto minmax(0, 1fr); }
+  .hero picture { grid-row: 1 / span 2; align-self: center; }
+  .hero picture img { width: 320px; height: auto; }
+  .hero hgroup { align-self: end; }
+  .hero .lana-note { align-self: start; }
+}
+@media (max-width: 600px) { .hero { padding-top: var(--space-5); } .hero h1 { font-size: 36px; line-height: 42px; } }
+figure.lana-code { margin: var(--space-6) 0 0; }
+.lana-code var, .lana-code dfn { font-style: normal; }
+.lana-code mark.line--mark { display: inline-block; width: calc(100% + 2 * var(--space-5)); color: inherit; }
+.example-note { margin: var(--space-4) 0 0; color: var(--ink-muted); }
+</style>
+<section class="wrap" aria-labelledby="title">
+<header class="hero">
+<picture class="lana-sheet"><source media="(max-width: 399px)" srcset="logos/lana-logo-small.svg"><img src="logos/lana-logo.svg" width="360" height="324" alt="Lana"></picture>
+<hgroup>
+<h1 id="title" class="display">A Lana program always terminates.</h1>
+<p class="lead">It never stops on an error, and it runs in an amount of memory known at compile time.</p>
+</hgroup>
+<aside class="lana-note">
+<p class="lana-note__label">Alpha</p>
+<p class="lana-note__body">No compiler exists yet. The specification describes Lana as designed on <time datetime="2026-12-10">10 December 2026</time>, and any of its rules may change.</p>
+</aside>
+</header>
+
+<figure class="lana-code">
+<figcaption class="lana-code__bar"><code>count.lana</code><button class="lana-code__copy" type="button" hidden>Copy</button></figcaption>
+<pre><code class="language-lana"><b class="tok-kw">const</b> <var class="tok-type">Count</var> = <var class="tok-type">Integer</var> <b class="tok-kw">in</b> <data class="tok-num" value="0">0</data>..<data class="tok-num" value="999">999</data>
+
+<b class="tok-kw">fn</b> <dfn class="tok-def">average</dfn>(a <var class="tok-type">Count</var>, b <var class="tok-type">Count</var>) <var class="tok-type">Count</var> {
+  (a + b) / <data class="tok-num" value="2">2</data>          <i class="tok-cmt">// accepted: a + b is at most 1998, and its half at most 999</i>
+}
+
+<b class="tok-kw">fn</b> <dfn class="tok-def">next</dfn>(count <var class="tok-type">Count</var>) <var class="tok-type">Count</var> {
+<mark class="line--mark">  count + <data class="tok-num" value="1">1</data>            <i class="tok-cmt">// rejected: the result may be 1000</i></mark>
+}</code></pre>
+</figure>
+<p class="example-note">An integer type is always written with its range. The compiler proves the first function and refuses the second. When a proof fails, the remedy is a test whose two branches are both handled.</p>
+</section>
+
+<style>
+.rules { margin: 0; padding-left: var(--space-5); }
+.rules li { margin: var(--space-1) 0; }
+.rules li::marker { color: var(--ink-muted); }
+.spec { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin: var(--space-5) 0 0; }
+</style>
+<section class="wrap" aria-labelledby="guarantees">
+<h2 id="guarantees" class="h2">Guarantees</h2>
+<p>Lana is meant for the logical core of a program (rules, a state machine, a protocol, a validation), which a host program calls. For every accepted program, and for every call made by the host:</p>
+<ul class="rules">
+<li><strong>No stop at run time.</strong></li>
+<li><strong>Termination.</strong></li>
+<li><strong>Bounded memory</strong>, known at compile time.</li>
+<li><strong>Bounded time</strong>: a maximum number of operations, computed at compile time.</li>
+<li><strong>Determinism</strong>: the same inputs give the same outputs, bit for bit.</li>
+<li><strong>Memory safety</strong>, with neither a garbage collector nor ownership rules.</li>
+<li><strong>Independence from the host.</strong> Every input is validated at the boundary, so these guarantees hold even with a buggy or hostile host.</li>
+</ul>
+</section>
+
+<section class="wrap" aria-labelledby="limits">
+<h2 id="limits" class="h2">What Lana is not</h2>
+<p>Lana is not Turing-complete, and this is deliberate: it is the price of the guarantees. It has no heap, no references, no recursion, no unbounded loop, no floating point and no input or output. A program whose data grows without a known bound cannot be written in Lana. Lana does not promise to be faster than Rust or Zig. It guarantees what they do not.</p>
+</section>
+
+<section class="wrap" aria-labelledby="specification">
+<h2 id="specification" class="h2">Specification</h2>
+<p>The specification is the reference for every rule above. It is served as plain Markdown at a stable address, and <a class="lana-link" href="llms.txt"><code class="lana-code-inline">llms.txt</code></a> points machine readers to it.</p>
+<p class="spec"><a class="lana-btn lana-btn--primary" href="spec.md">Read the specification</a> <small class="small">40 KB of Markdown</small></p>
+</section>
+</main>
+
+<style>
+.foot { margin-top: var(--space-8); padding: var(--space-6) max(var(--space-5), calc(50% - 456px)) var(--space-7); border-top: 1px solid var(--line); background: var(--paper-raised); color: var(--ink-muted); }
+.foot p { margin: var(--space-1) 0; }
+.foot__sign { display: flex; align-items: center; gap: var(--space-4); padding-bottom: var(--space-3); }
+.foot__sign img { display: block; }
+.foot__sign img.lana-only-night { display: none; }
+[data-theme="night"] .foot__sign img.lana-only-night { display: block; }
+.foot rt { font-size: 0.6em; }
+@media (max-width: 600px) { .foot { padding-inline: var(--space-4); } }
+</style>
+<footer class="foot">
+<p class="foot__sign">
+<img class="lana-only-paper" src="logos/lana-wordmark.svg" width="73" height="28" alt="Lana">
+<img class="lana-only-night" src="logos/lana-wordmark-night.svg" width="73" height="28" alt="Lana">
+<img class="lana-only-paper" src="logos/lana-kanji.svg" width="100" height="48" alt="羅奈" lang="ja">
+<img class="lana-only-night" src="logos/lana-kanji-night.svg" width="100" height="48" alt="羅奈" lang="ja">
+</p>
+<p class="small">Lana in kanji is <ruby lang="ja">羅奈<rp>(</rp><rt>らな</rt><rp>)</rp></ruby>, read <i>rana</i>.</p>
+<p class="small">Lana identity by Cyril Kato, licensed under <a class="lana-link" href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Fonts: Atkinson Hyperlegible <a class="lana-link" href="fonts/OFL-Atkinson-Hyperlegible-Next.txt">Next</a> and <a class="lana-link" href="fonts/OFL-Atkinson-Hyperlegible-Mono.txt">Mono</a>, under the SIL Open Font License 1.1.</p>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const isNight = () => root.getAttribute('data-theme') === 'night';
+  const theme = document.getElementById('theme');
+  const label = () => { theme.textContent = isNight() ? 'Paper' : 'Night'; };
+  theme.hidden = false;
+  theme.addEventListener('click', () => {
+    root.setAttribute('data-theme', isNight() ? 'paper' : 'night');
+    label();
+  });
+  const watch = new MutationObserver(label);
+  watch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  label();
+
+  for (const button of document.querySelectorAll('.lana-code__copy')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const text = button.closest('.lana-code').querySelector('pre').textContent + '\n';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+      } catch (error) {
+        button.textContent = 'Select the code to copy it';
+      }
+      setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>

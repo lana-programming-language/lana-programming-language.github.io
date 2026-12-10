@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Lana">
+<title>Lana</title>
+<rect width="32" height="32" rx="7" fill="#FCFBF7"></rect>
+<path d="M6.5 27.5 L6.5 14 C6.5 8 10.5 4.5 16 4.5 C21.5 4.5 25.5 8 25.5 14 L25.5 27.5 L22.3 24.6 L19.2 27.5 L16 24.6 L12.8 27.5 L9.7 24.6 Z" fill="#B3C5FF" stroke="#1F2A7A" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M6.5 15.5 L6.5 14 C6.5 8 10.5 4.5 16 4.5 C21.5 4.5 25.5 8 25.5 14 L25.5 15.5 L23 15.5 L23 12 L9 12 L9 15.5 Z" fill="#14122A" stroke="#14122A" stroke-width="1.6" stroke-linejoin="round"></path>
+<circle cx="12.6" cy="18.2" r="1.7" fill="#14122A"></circle>
+<circle cx="19.4" cy="18.2" r="1.7" fill="#14122A"></circle>
+<circle cx="23.8" cy="6.2" r="2.3" fill="#6F86FF"></circle>
+</svg>

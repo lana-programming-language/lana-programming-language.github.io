@@ -1,0 +1,214 @@
+/* Lana — component styles. Every value comes from tokens.css (var(--…)). Classes are prefixed lana-. */
+
+:root, [data-theme="paper"] { color-scheme: light; }
+[data-theme="night"] { color-scheme: dark; }
+
+.lana-page {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+}
+
+/* Show an element in one theme only (the wordmark has one file per theme) */
+.lana-only-night { display: none; }
+[data-theme="night"] .lana-only-night { display: inline; }
+[data-theme="night"] .lana-only-paper { display: none; }
+
+/* Focus: a solid ring, 2px, offset 2px, on every interactive element */
+.lana-btn:focus-visible,
+.lana-link:focus-visible,
+.lana-header a:focus-visible,
+.lana-code__copy:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Button */
+.lana-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lana-btn--primary { background: var(--thread); color: var(--thread-contrast); }
+.lana-btn--primary:hover { background: var(--ink); color: var(--paper); }
+.lana-btn--secondary { border-color: var(--ink); }
+.lana-btn--secondary:hover { background: var(--paper-raised); }
+.lana-btn--quiet { color: var(--thread); padding-left: var(--space-2); padding-right: var(--space-2); }
+.lana-btn--quiet:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lana-btn--small { min-height: 36px; padding: var(--space-1) var(--space-3); font-size: 14px; }
+.lana-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* Link: the thread in the text */
+.lana-link {
+  color: var(--thread);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.lana-link:hover { text-decoration-thickness: 2.5px; }
+
+/* Inline code */
+.lana-code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  color: var(--syn-text);
+  border-radius: var(--radius-sm);
+  padding: 1px var(--space-1);
+}
+
+/* CodeBlock */
+.lana-code {
+  background: var(--code-bg);
+  color: var(--syn-text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.lana-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.lana-code__copy {
+  font: inherit;
+  color: var(--thread);
+  background: none;
+  border: 0;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.lana-code pre {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 24px;
+  tab-size: 2;
+}
+.lana-code code { font: inherit; }
+.lana-code .line { display: block; }
+.lana-code .line--mark {
+  background: var(--code-line);
+  margin: 0 calc(-1 * var(--space-5));
+  padding: 0 var(--space-5);
+}
+.tok-kw { color: var(--syn-keyword); font-weight: 700; }
+.tok-def { font-weight: 700; }
+.tok-type { color: var(--syn-type); }
+.tok-num { color: var(--syn-number); }
+.tok-str { color: var(--syn-string); }
+.tok-cmt { color: var(--syn-comment); font-style: italic; }
+.tok-bad { color: var(--rejected); text-decoration: underline; }
+
+/* Note */
+.lana-note {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+.lana-note__label {
+  margin: 0 0 var(--space-1);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.lana-note__body { margin: 0; }
+.lana-note--accepted { border-color: var(--accepted); }
+.lana-note--accepted .lana-note__label { color: var(--accepted); }
+.lana-note--rejected { border-color: var(--rejected); }
+.lana-note--rejected .lana-note__label { color: var(--rejected); }
+
+/* Header */
+.lana-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--line);
+}
+.lana-header__brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+.lana-header__brand img { display: block; }
+.lana-header__brand img.lana-only-night { display: none; }
+[data-theme="night"] .lana-header__brand img.lana-only-night { display: block; }
+.lana-header__nav { display: flex; flex-wrap: wrap; flex: 1; gap: var(--space-1) var(--space-5); }
+.lana-header__nav a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--space-2) 0;
+}
+.lana-header__nav a:hover,
+.lana-header__nav a[aria-current="page"] {
+  color: var(--thread);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.lana-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+
+/* Badge */
+.lana-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  padding: 2px var(--space-3);
+  border: 1.5px solid var(--thread);
+  border-radius: var(--radius-pill);
+  color: var(--thread);
+}
+.lana-badge--muted { border-color: var(--line-strong); color: var(--ink-muted); }
+.lana-badge--accepted { border-color: var(--accepted); color: var(--accepted); }
+.lana-badge--rejected { border-color: var(--rejected); color: var(--rejected); }
+
+/* Logo: the drawing always sits on paper. In Night it gets its own sheet. */
+.lana-sheet {
+  display: inline-block;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+}
+.lana-sheet img { display: block; max-width: 100%; height: auto; }
+[data-theme="night"] .lana-sheet {
+  background: var(--crayon-paper);
+  box-shadow: var(--shadow-sheet);
+}
